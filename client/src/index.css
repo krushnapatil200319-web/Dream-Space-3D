@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+.app-shell { background: #faf8f4; color: #292724; }
+.hero-section { background: radial-gradient(circle at 78% 18%, rgba(192,108,78,.12), transparent 28%), linear-gradient(135deg,#faf8f4 0%,#f4eee6 100%); }
+.inspiration-band { background: #f1ece5; }
+
+html[data-theme='dark'] { color-scheme: dark; }
+html[data-theme='dark'] .app-shell { background: #141414; color: #f4f0ea; }
+html[data-theme='dark'] .site-header, html[data-theme='dark'] .site-footer, html[data-theme='dark'] .stats-strip { background: #1c1c1c; border-color: #35312e; }
+html[data-theme='dark'] .hero-section { background: radial-gradient(circle at 78% 18%, rgba(192,108,78,.16), transparent 28%), linear-gradient(135deg,#171717 0%,#24201d 100%); }
+html[data-theme='dark'] .inspiration-band { background: #1b1a19; }
+html[data-theme='dark'] .themeable .text-charcoal { color: #f4f0ea; }
+html[data-theme='dark'] .themeable .text-stone-600, html[data-theme='dark'] .themeable .text-stone-500, html[data-theme='dark'] .themeable .text-stone-700 { color: #b9b2aa; }
+html[data-theme='dark'] .themeable .feature-card, html[data-theme='dark'] .inspiration-band article, html[data-theme='dark'] .inspiration-band a { background: #242321; border-color: #3b3733; }
+html[data-theme='dark'] .themeable .form-field { background: #1d1c1a; border-color: #45403b; color: #f4f0ea; }
+html[data-theme='dark'] .theme-toggle { color: #f4f0ea; border-color: #514a43; }
+html[data-theme='dark'] .site-footer a:hover, html[data-theme='dark'] .site-header a:hover { color: #e18b6c; }
+/* The 3D Studio viewport and its controls retain their original styling in both themes. */
+@media (max-width: 640px) { .hero-image-wrap img { height: 300px; } }
