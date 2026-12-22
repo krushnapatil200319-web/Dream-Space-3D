@@ -4,9 +4,23 @@ import API from '../api/api';
 
 export default function Explore() {
   const [spaces, setSpaces] = useState([]);
+  const [status, setStatus] = useState('loading'); // loading | ready | error
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    API.get('/spaces').then((res) => setSpaces(res.data)).catch(() => setSpaces([]));
+    API.get('/spaces')
+      .then((res) => {
+        setSpaces(res.data);
+        setStatus('ready');
+      })
+      .catch((err) => {
+        setError(
+          err.response
+            ? `Server error ${err.response.status}: ${err.response.data?.message || 'could not load spaces'}`
+            : `Cannot reach the API at ${API.defaults.baseURL}. Is the server running?`
+        );
+        setStatus('error');
+      });
   }, []);
 
   return (
@@ -21,9 +35,17 @@ export default function Explore() {
         </Link>
       </div>
 
+      {status === 'loading' && <p className="mt-8 text-sm text-stone-600">Loading spaces…</p>}
+      {status === 'error' && (
+        <p className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</p>
+      )}
+      {status === 'ready' && spaces.length === 0 && (
+        <p className="mt-8 text-sm text-stone-600">No spaces yet. Run <code>npm run seed</code> in the server folder.</p>
+      )}
+
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {spaces.map((s) => (
-          <article key={s._id} className="overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-sm">
+          <article key={s._id} className="feature-card overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-sm">
             <img src={s.imageUrl} alt={s.title} className="aspect-[4/3] w-full object-cover" loading="lazy" />
             <div className="p-4">
               <div className="flex justify-between text-xs text-stone-500">
